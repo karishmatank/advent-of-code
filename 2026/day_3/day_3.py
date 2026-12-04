@@ -257,6 +257,34 @@ def get_square_count(map):
 print(get_square_count(map))  # Part 2 complete!
 
 
+
+# If I clean up the code above, because it is hideous.....
+def get_square_count(map):
+    tree_coordinates = get_tree_coordinates(map)
+    count = 0
+
+    for (row, col) in tree_coordinates:
+        for increment in range(1, len(map)):
+            for rotation in range(0, increment):
+
+                # Top right, bottom left, bottom right coordinates
+                rotated_coordinates = [
+                    (row + rotation, col + increment - rotation),
+                    (row + increment - rotation, col - rotation),
+                    (row + increment, col + increment - (2 * rotation))
+                ]
+
+                if all(
+                    is_coordinate_valid(map, *coord) and
+                    coord in tree_coordinates for coord in rotated_coordinates
+                ):
+                    count += 1
+
+    return count
+
+
+print(get_square_count(map))
+
 """
 How to make this more efficient, if I had time:
 - Instead of using every single tree as a top left and checking for where top right would be, just use the trees
