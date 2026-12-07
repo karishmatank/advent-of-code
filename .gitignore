@@ -1,2 +1,5 @@
 # Input data
 *.txt
+
+# venv
+.venv/
